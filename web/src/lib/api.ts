@@ -78,3 +78,19 @@ export interface CellDetail extends CellSummary {
 }
 
 export interface GeocodeItem { label: string; sub: string; lat: number; lon: number }
+
+export interface TimelineHour {
+  at: string; sky: number | null; pty: number | null; pop: number | null;
+  moonAlt: number; moonIllum: number; isAstroNight: boolean; score: number | null; gated: boolean;
+}
+
+export interface Timeline {
+  cellId: number;
+  date: string;
+  sun: { sunset: string | null; astroDusk: string | null; astroDawn: string | null; sunrise: string | null; source: 'KASI' | 'COMPUTED' };
+  moon: { lunAge: number; lunAgeSource: 'KASI' | 'COMPUTED'; moonrise: string | null; moonset: string | null; source: 'KASI' | 'COMPUTED' };
+  weather: { base: string; stale: boolean } | null;
+  score: number | null;
+  bestWindow: { from: string; to: string } | null;
+  hours: TimelineHour[];
+}

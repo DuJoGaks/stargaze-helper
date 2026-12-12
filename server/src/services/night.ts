@@ -48,7 +48,12 @@ export function evaluateNight(
   const night = hours.filter((h) => h.isAstroNight);
   const scored = night.filter((h) => h.score !== null);
   const clear = night.length ? Math.max(...night.map((h) => clearSkyScore(cell.lightGrade, h.moonAlt, h.moonIllum))) : 0;
-  if (!scored.length) return { hours, score: null, bestWindow: null, best: null, clearSkyScore: clear };
+  if (!scored.length) {
+    // 예보가 없으면 맑은 하늘을 가정했을 때 가장 좋은 시각을 분해 표시용으로 쓴다
+    const clearBest = night.reduce<HourEval | null>((b, h) =>
+      !b || clearSkyScore(cell.lightGrade, h.moonAlt, h.moonIllum) > clearSkyScore(cell.lightGrade, b.moonAlt, b.moonIllum) ? h : b, null);
+    return { hours, score: null, bestWindow: null, best: clearBest, clearSkyScore: clear };
+  }
 
   const max = Math.max(...scored.map((h) => h.score!));
   const best = scored.find((h) => h.score === max)!;
@@ -56,7 +61,7 @@ export function evaluateNight(
   let i = night.indexOf(best);
   let j = i;
   while (j + 1 < night.length && night[j + 1].score === max) j++;
-  const to = new Date(night[j].at.getTime() + 3600e3);
+  const to = new Date(Math.min(night[j].at.getTime() + 3600e3, window.astroDawn!.getTime()));
   return { hours, score: max, bestWindow: { from: best.at, to }, best, clearSkyScore: clear };
 }
 

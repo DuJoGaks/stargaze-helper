@@ -4,6 +4,7 @@ import type { Map as LeafletMap } from 'leaflet';
 import { MapView } from './components/MapView';
 import { Legend } from './components/Legend';
 import { CellSheet } from './components/CellSheet';
+import { TimelineChart } from './components/TimelineChart';
 import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import { SearchDialog } from './components/SearchDialog';
@@ -71,9 +72,14 @@ export default function App() {
   useEffect(() => {
     if (routeCellId === null) { setSelected(null); return; }
     if (selected?.cellId === routeCellId) return;
-    api<CellSummary>(`/cells/${routeCellId}`).then((c) => { setSelected(c); map?.setView([c.lat, c.lon], Math.max(map.getZoom(), 10)); })
+    api<CellSummary>(`/cells/${routeCellId}`).then(setSelected)
       .catch(() => { setToast('셀을 찾을 수 없습니다'); navigate('/'); });
   }, [routeCellId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 선택 셀로 지도 이동 (주소로 바로 들어온 경우 포함)
+  useEffect(() => {
+    if (map && selected) map.setView([selected.lat, selected.lon], Math.max(map.getZoom(), 10));
+  }, [map, selected?.cellId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onMapClick = useCallback(async (lat: number, lon: number) => {
     try {
@@ -100,7 +106,9 @@ export default function App() {
       <Legend show={showOverlay} opacity={opacity} onToggle={() => setShowOverlay((v) => !v)} onOpacity={setOpacity}
         synthetic={config?.lightTiles?.product === 'SYNTHETIC'} />
       <Routes>
-        <Route path="/cell/:id" element={selected ? <CellSheet cell={selected} date={date} onClose={() => navigate('/')} /> : null} />
+        <Route path="/cell/:id" element={selected ? <CellSheet cell={selected} date={date} onClose={() => navigate('/')}>
+          <TimelineChart cellId={selected.cellId} date={date} />
+        </CellSheet> : null} />
         <Route path="*" element={
           <RecommendSheet data={rec} loading={recLoading} error={recError} expanded={recOpen} onToggle={() => setRecOpen((v) => !v)}
             onSelect={selectCell} onWiden={() => setRadius(50)} onNextDay={() => setDate(kstDay(date === kstDay(0) ? 1 : 2))} />

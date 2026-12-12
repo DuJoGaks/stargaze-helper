@@ -9,6 +9,7 @@ import { nightWindow } from '../services/astro.js';
 import { evaluateNight, validateDate } from '../services/night.js';
 import { breakdown } from '../services/recommend.js';
 import { recentReportCounts } from '../services/reports-summary.js';
+import { timeline } from '../services/timeline.js';
 
 export const latLon = z.object({
   lat: z.coerce.number().min(32).max(39.5),
@@ -42,6 +43,12 @@ cellsRouter.get('/cells/:id', wrap(async (req, res) => {
     weatherUnavailable: weather === null,
     recentReports: counts,
   });
+}));
+
+cellsRouter.get('/cells/:id/timeline', wrap(async (req, res) => {
+  const id = z.coerce.number().int().positive().parse(req.params.id);
+  const { date } = z.object({ date: z.string().optional() }).parse(req.query);
+  res.json(await timeline(await getCell(id), validateDate(date)));
 }));
 
 cellsRouter.get('/config', wrap(async (_req, res) => {

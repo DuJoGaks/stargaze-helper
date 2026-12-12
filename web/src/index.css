@@ -114,3 +114,12 @@ a { color: var(--accent); }
 .scroll-x::-webkit-scrollbar { display: none; }
 .chip { flex: none; }
 .chip.grow { flex: 1; min-width: 0; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; margin: 0 0 6px; }
+.facts div { display: flex; flex-direction: column; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; font-weight: 600; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0; }
+.legend-row i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.legend-row i.line { height: 0; width: 14px; border-top: 2px solid #7fd1ff; border-radius: 0; }
+.legend-row i.line.dash { border-top: 2px dashed #e6e9f2; }
+.tbl { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.tbl th, .tbl td { text-align: left; padding: 4px 2px; border-bottom: 1px solid var(--line); }
