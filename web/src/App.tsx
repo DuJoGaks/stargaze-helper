@@ -5,6 +5,9 @@ import { MapView } from './components/MapView';
 import { Legend } from './components/Legend';
 import { CellSheet } from './components/CellSheet';
 import { TimelineChart } from './components/TimelineChart';
+import { ReportList } from './components/ReportList';
+import { ReportMarkers } from './components/ReportMarkers';
+import { AdminPage } from './components/AdminPage';
 import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import { SearchDialog } from './components/SearchDialog';
@@ -16,6 +19,11 @@ import { kstDay } from './lib/format';
 interface Origin { lat: number; lon: number; label: string }
 
 export default function App() {
+  const isAdmin = useMatch('/admin');
+  return isAdmin ? <AdminPage /> : <MapApp />;
+}
+
+function MapApp() {
   const navigate = useNavigate();
   const cellMatch = useMatch('/cell/:id');
   const routeCellId = cellMatch ? Number(cellMatch.params.id) : null;
@@ -98,6 +106,7 @@ export default function App() {
       <MapView config={config} overlayOpacity={opacity} showOverlay={showOverlay} selected={selected}
         onMapClick={onMapClick} onReady={setMap}>
         {origin && <OriginMarker lat={origin.lat} lon={origin.lon} />}
+        <ReportMarkers onSelect={selectCell} refreshKey={selected?.cellId ?? 0} />
         {rec && <RecPins items={rec.items} selectedId={selected?.cellId ?? null} onSelect={selectCell} />}
       </MapView>
       <TopBar date={date} radius={radius} onDate={setDate} onRadius={setRadius}
@@ -108,6 +117,7 @@ export default function App() {
       <Routes>
         <Route path="/cell/:id" element={selected ? <CellSheet cell={selected} date={date} onClose={() => navigate('/')}>
           <TimelineChart cellId={selected.cellId} date={date} />
+          <ReportList cell={selected} onToast={setToast} />
         </CellSheet> : null} />
         <Route path="*" element={
           <RecommendSheet data={rec} loading={recLoading} error={recError} expanded={recOpen} onToggle={() => setRecOpen((v) => !v)}

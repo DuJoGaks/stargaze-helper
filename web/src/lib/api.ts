@@ -94,3 +94,14 @@ export interface Timeline {
   bestWindow: { from: string; to: string } | null;
   hours: TimelineHour[];
 }
+
+export interface Report {
+  id: number; cellId: number; type: ReportType; body: string; nickname: string;
+  onsiteVerified: boolean; photoUrl: string | null; createdAt: string; edited: boolean; recent: boolean;
+  status?: 'VISIBLE' | 'HIDDEN' | 'DELETED'; flagCount?: number;
+}
+
+export interface BadgeCell { cellId: number; lat: number; lon: number; counts: ReportCounts }
+
+export const jsonInit = (method: string, body: unknown, headers: Record<string, string> = {}): RequestInit =>
+  ({ method, headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
