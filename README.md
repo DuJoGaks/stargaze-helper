@@ -2,8 +2,8 @@
 
 광해가 적고 오늘 밤 맑은 관측 스팟을 추천하는 웹 서비스. 기획은 [`PLAN.md`](PLAN.md) 참고.
 
-- 접속: **https://54.92.140.8:8000** (자체 서명 인증서 → 브라우저 경고에서 "고급 → 계속"을 한 번 누르면 GPS 사용 가능)
-- 관리자: https://54.92.140.8:8000/admin (토큰은 `.env`의 `ADMIN_TOKEN`)
+- 접속: **https://stargaze-ktw0313.duckdns.org:8000** (자체 서명 인증서 → 브라우저 경고에서 "고급 → 계속"을 한 번 누르면 GPS 사용 가능)
+- 관리자: https://stargaze-ktw0313.duckdns.org:8000/admin (토큰은 `.env`의 `ADMIN_TOKEN`)
 
 ## 구조
 ```
@@ -52,5 +52,6 @@ cd server && npm test             # 단위 테스트 (vitest)
 
 ## 알려진 한계
 - VWorld는 해외 IP를 차단해 이 서버(us-east-1)에서는 호출할 수 없다. 배경지도와 주소 검색은 사용자 브라우저가 직접 호출하고(JSONP), 배경지도를 못 받으면 OSM으로 자동 전환한다.
+- 주소는 DuckDNS 도메인 `stargaze-ktw0313.duckdns.org`(`.env`의 `DUCKDNS_*`)이며 부팅 때마다 현재 IP로 갱신된다. 정식 인증서는 `deploy/le-cert.sh`(Let's Encrypt, DNS-01)로 발급하고 acme.sh가 자동 갱신한다.
 - 공인 IP가 바뀌면(인스턴스 중지→시작) 부팅 시 `stargaze-ip-sync` 서비스(`deploy/ip-sync.sh`)가 인증서 재발급·nginx reload·문서 주소 갱신과 커밋·푸시를 자동으로 한다. VWorld 서비스 URL 재등록만 수동이며, 안내가 `/srv/stargaze/IP_CHANGED.txt`에 남는다.
 - 천문연 출몰시각 API의 오퍼레이션 이름(`getLCRiseSetInfo`)과 VWorld WMTS 레이어 ID(`midnight`)는 키 발급 후 실제 호출로 확인이 필요하다. 실패해도 자체 계산·OSM 배경으로 대체된다.

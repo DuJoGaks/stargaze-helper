@@ -2,7 +2,7 @@
 
 > 웹 서비스 기획 · 3-Tier 웹 아키텍처 (React on S3+CloudFront / Node.js on EC2 / RDS MySQL)
 > 범위: 기능 명세 · 데이터 파이프라인 · UX · 아키텍처 (비즈니스 모델 제외)
-> 서비스: https://54.92.140.8:8000 (MVP, 자체 서명 인증서) · 소스: https://github.com/DuJoGaks/stargaze-helper
+> 서비스: https://stargaze-ktw0313.duckdns.org:8000 (MVP, 자체 서명 인증서) · 소스: https://github.com/DuJoGaks/stargaze-helper
 
 ---
 
@@ -596,7 +596,7 @@ erDiagram
 
 기획서의 5개 기능(F1~F5)을 모두 구현해 EC2 한 대에서 운영한다.
 
-- **접속 주소**: https://54.92.140.8:8000 — 자체 서명 인증서라 첫 접속 시 브라우저 경고에서 "고급 → 계속"을 눌러야 한다.
+- **접속 주소**: https://stargaze-ktw0313.duckdns.org:8000 — 자체 서명 인증서라 첫 접속 시 브라우저 경고에서 "고급 → 계속"을 눌러야 한다.
 - **소스 코드**: https://github.com/DuJoGaks/stargaze-helper — 실행·배포 방법은 저장소 `README.md` 참고. API 키 등 비밀값은 저장소에 포함하지 않는다.
 
 운영 구성(6장)과 다른 점은 아래와 같다.

@@ -11,10 +11,20 @@ T=$(curl -s -m 5 -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 60" http://169
 NEW=$(curl -s -m 5 -H "X-aws-ec2-metadata-token: $T" http://169.254.169.254/latest/meta-data/public-ipv4)
 [[ "$NEW" =~ ^[0-9]+(\.[0-9]+){3}$ ]] || { echo "공인 IP 조회 실패: '$NEW'"; exit 1; }
 OLD=$(cat "$STATE" 2>/dev/null || echo "")
-if [ "$OLD" = "$NEW" ]; then echo "IP 변경 없음 ($NEW)"; exit 0; fi
+if [ "$OLD" = "$NEW" ]; then
+  grep -q '^DUCKDNS_TOKEN=.\+' "$ROOT/.env" && "$ROOT/deploy/duckdns-update.sh" "$NEW"
+  echo "IP 변경 없음 ($NEW)"; exit 0
+fi
 echo "IP 변경: ${OLD:-없음} → $NEW"
 
-"$ROOT/deploy/gen-cert.sh" "$NEW" && systemctl reload nginx
+if grep -q '^DUCKDNS_TOKEN=.\+' "$ROOT/.env"; then
+  "$ROOT/deploy/duckdns-update.sh" "$NEW"
+fi
+if [ -f /etc/nginx/stargaze-certs/LETSENCRYPT ]; then
+  echo "정식 인증서 사용 중 → 인증서 재발급 불필요"
+else
+  "$ROOT/deploy/gen-cert.sh" "$NEW" && systemctl reload nginx
+fi
 
 if [ -n "$OLD" ]; then
   runuser -u ec2-user -- bash -c "
@@ -23,6 +33,7 @@ if [ -n "$OLD" ]; then
     GIT_TERMINAL_PROMPT=0 timeout 60 git push -q || echo '문서 커밋/푸시 실패 (수동 확인 필요)'"
 fi
 echo "$NEW" > "$STATE"
+[ -f /etc/nginx/stargaze-certs/LETSENCRYPT ] && exit 0  # 도메인 접속은 그대로이므로 안내 불필요
 cat > "$NOTICE" <<MSG
 $(date '+%F %T') 공인 IP 변경: ${OLD:-없음} → $NEW
 - 인증서·nginx·문서는 자동 갱신됨. 새 주소: https://$NEW:8000
