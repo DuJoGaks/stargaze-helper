@@ -73,7 +73,10 @@ function MapApp() {
   useEffect(() => {
     if (!map || !origin || !rec || routeCellId !== null) return;
     const pts: [number, number][] = [[origin.lat, origin.lon], ...rec.items.map((i) => [i.lat, i.lon] as [number, number])];
-    map.fitBounds(pts, { padding: [40, 40], paddingBottomRight: [40, 260], maxZoom: 11 });
+    const desktop = window.innerWidth >= 900; // 데스크톱은 왼쪽 목록, 모바일은 아래 시트가 지도를 가린다
+    map.fitBounds(pts, desktop
+      ? { paddingTopLeft: [460, 130], paddingBottomRight: [200, 40], maxZoom: 11 }
+      : { paddingTopLeft: [30, 130], paddingBottomRight: [30, 280], maxZoom: 11 });
   }, [map, rec]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // URL(/cell/:id)과 선택 셀 동기화
