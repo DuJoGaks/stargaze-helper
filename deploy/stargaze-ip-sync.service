@@ -1,0 +1,11 @@
+[Unit]
+Description=Stargaze: sync TLS cert and docs with current public IP
+Wants=network-online.target
+After=network-online.target nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/ec2-user/stargaze_helper/deploy/ip-sync.sh
+
+[Install]
+WantedBy=multi-user.target
