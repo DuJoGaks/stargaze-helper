@@ -1,6 +1,7 @@
 import express from 'express';
 import { pool } from './db/pool.js';
 import { errorHandler, wrap } from './lib/http.js';
+import { cellsRouter } from './routes/cells.js';
 
 export function createApp() {
   const app = express();
@@ -11,6 +12,8 @@ export function createApp() {
     const [rows] = await pool.query('SELECT 1 AS ok');
     res.json({ ok: true, db: (rows as { ok: number }[])[0]?.ok === 1 });
   }));
+
+  app.use('/api', cellsRouter);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: '없는 API' } }));
   app.use(errorHandler);

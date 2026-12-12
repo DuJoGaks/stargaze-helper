@@ -15,7 +15,7 @@ def main() -> None:
     c = dict(np.load(WORK / "cells.npz", allow_pickle=True))  # NpzFile은 접근마다 다시 읽으므로 dict로 풀어 둔다
     meta = json.loads((WORK / "meta.json").read_text())
     th = json.loads((WORK / "thresholds.json").read_text())
-    year = meta.get("year") or datetime.now().year - 1
+    year = meta["year"] if meta.get("year") is not None else datetime.now().year - 1
     conn = pymysql.connect(host=os.environ.get("DB_HOST", "127.0.0.1"), port=int(os.environ.get("DB_PORT", 3306)),
                            user=os.environ["DB_USER"], password=os.environ["DB_PASSWORD"],
                            database=os.environ["DB_NAME"], charset="utf8mb4", autocommit=False)
