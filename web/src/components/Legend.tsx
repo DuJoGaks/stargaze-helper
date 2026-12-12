@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { GRADE_COLORS, GRADE_LABELS } from '../lib/grades';
 
 interface Props {
@@ -9,12 +10,16 @@ interface Props {
 }
 
 export function Legend({ show, opacity, onToggle, onOpacity, synthetic }: Props) {
+  const [open, setOpen] = useState(() => window.innerWidth >= 900);
   return (
     <div className="legend panel">
-      <label className="row">
-        <input type="checkbox" checked={show} onChange={onToggle} /> 광해 지도
-      </label>
-      {show && (
+      <div className="row">
+        <label className="row grow">
+          <input type="checkbox" checked={show} onChange={onToggle} /> 광해 지도
+        </label>
+        <button className="icon small-icon" onClick={() => setOpen((v) => !v)} aria-label={open ? '범례 접기' : '범례 펼치기'}>{open ? '▴' : '▾'}</button>
+      </div>
+      {show && open && (
         <>
           <input aria-label="광해 지도 투명도" type="range" min={0} max={1} step={0.05} value={opacity}
             onChange={(e) => onOpacity(Number(e.target.value))} />

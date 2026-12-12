@@ -1,0 +1,6 @@
+{
+  "weights": { "light": 0.5, "sky": 0.3, "moon": 0.2 },
+  "lightByGrade": { "1": 1.0, "2": 0.75, "3": 0.5, "4": 0.25, "5": 0.0 },
+  "skyByCode": { "1": 1.0, "3": 0.4 },
+  "gate": { "skyCodes": [4], "blockPrecipitation": true }
+}

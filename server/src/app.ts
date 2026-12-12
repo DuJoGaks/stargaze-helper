@@ -2,6 +2,7 @@ import express from 'express';
 import { pool } from './db/pool.js';
 import { errorHandler, wrap } from './lib/http.js';
 import { cellsRouter } from './routes/cells.js';
+import { recommendRouter } from './routes/recommend.js';
 
 export function createApp() {
   const app = express();
@@ -14,6 +15,7 @@ export function createApp() {
   }));
 
   app.use('/api', cellsRouter);
+  app.use('/api', recommendRouter);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: '없는 API' } }));
   app.use(errorHandler);

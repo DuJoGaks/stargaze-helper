@@ -3,6 +3,12 @@ import { z } from 'zod';
 import { wrap } from '../lib/http.js';
 import { activeDataset, cellSummary, getCell, getCellAt } from '../services/cells.js';
 import { env } from '../lib/env.js';
+import { getGridWeather } from '../clients/kma.js';
+import { kstIso } from '../lib/time.js';
+import { nightWindow } from '../services/astro.js';
+import { evaluateNight, validateDate } from '../services/night.js';
+import { breakdown } from '../services/recommend.js';
+import { recentReportCounts } from '../services/reports-summary.js';
 
 export const latLon = z.object({
   lat: z.coerce.number().min(32).max(39.5),
@@ -18,7 +24,24 @@ cellsRouter.get('/cells/at', wrap(async (req, res) => {
 
 cellsRouter.get('/cells/:id', wrap(async (req, res) => {
   const id = z.coerce.number().int().positive().parse(req.params.id);
-  res.json(cellSummary(await getCell(id)));
+  const { date } = z.object({ date: z.string().optional() }).parse(req.query);
+  const cell = await getCell(id);
+  if (!date) return void res.json(cellSummary(cell));
+  const d = validateDate(date);
+  const weather = await getGridWeather(cell.nx, cell.ny);
+  const e = evaluateNight(cell, nightWindow(d, cell.lat, cell.lon), d, weather);
+  const counts = (await recentReportCounts([cell.id])).get(cell.id);
+  res.json({
+    ...cellSummary(cell),
+    date: d,
+    score: e.score,
+    clearSkyScore: e.clearSkyScore,
+    bestWindow: e.bestWindow && { from: kstIso(e.bestWindow.from), to: kstIso(e.bestWindow.to) },
+    breakdown: breakdown(e, cell.lightGrade),
+    weatherStale: weather?.stale ?? false,
+    weatherUnavailable: weather === null,
+    recentReports: counts,
+  });
 }));
 
 cellsRouter.get('/config', wrap(async (_req, res) => {

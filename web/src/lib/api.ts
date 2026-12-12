@@ -36,3 +36,45 @@ export interface CellSummary {
   lightGrade: number;
   polygon: [number, number][];
 }
+
+export type ReportType = 'CLOSED' | 'NEW_LIGHT' | 'ACCESS' | 'GOOD';
+export type ReportCounts = Record<ReportType, number>;
+
+export interface Breakdown { lightGrade: number; light?: number; sky?: number | null; moon?: number; skyCode?: number | null }
+
+export interface RecItem {
+  cellId: number;
+  name: string;
+  lat: number;
+  lon: number;
+  distanceKm: number;
+  score: number | null;
+  clearSkyScore: number;
+  bestWindow: { from: string; to: string } | null;
+  breakdown: Breakdown;
+  recentReports: ReportCounts;
+}
+
+export interface RecResponse {
+  date: string;
+  origin: { lat: number; lon: number };
+  radiusKm: number;
+  weatherStale: boolean;
+  weatherUnavailable: boolean;
+  weatherBase: string | null;
+  allZero: boolean;
+  items: RecItem[];
+}
+
+export interface CellDetail extends CellSummary {
+  date: string;
+  score: number | null;
+  clearSkyScore: number;
+  bestWindow: { from: string; to: string } | null;
+  breakdown: Breakdown;
+  weatherStale: boolean;
+  weatherUnavailable: boolean;
+  recentReports: ReportCounts;
+}
+
+export interface GeocodeItem { label: string; sub: string; lat: number; lon: number }

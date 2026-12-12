@@ -39,6 +39,10 @@ def main() -> None:
             values = ",".join(cur.mogrify(tpl, r) for r in rows[s:s + 2000])
             cur.execute(head + values + tail)
         cur.execute("UPDATE light_datasets SET is_active = (id = %s)", (ds_id,))
+        # 출입 제한 지역 표시 갱신 (restricted_areas 목록 기준)
+        cur.execute("UPDATE cells SET restricted = FALSE")
+        cur.execute("UPDATE cells c JOIN restricted_areas r ON c.sido = r.sido AND c.sigungu = r.sigungu"
+                    " AND c.emd = r.emd SET c.restricted = TRUE")
     conn.commit()
     print(f"셀 {len(rows)}개 적재, 데이터셋 id={ds_id} 활성화")
 
