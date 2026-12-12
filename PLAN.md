@@ -589,7 +589,7 @@ erDiagram
 |---|---|---|
 | 접속 | CloudFront 단일 도메인 | EC2 공인 IP `https://<IP>:8000` (자체 서명 인증서, GPS 사용을 위한 HTTPS) |
 | 정적 파일 | S3(OAC) | Nginx가 React 빌드·타일·사진을 디스크에서 직접 제공 |
-| DB | RDS MySQL 8 | 같은 EC2의 MariaDB 10.5 (스키마 호환, `.env`만 바꿔 RDS로 이전) |
+| DB | RDS MySQL 8 | 같은 EC2의 MariaDB 10.5 (계정 권한상 RDS 네트워크 구성 불가 → MariaDB 유지, S3 백업. 스키마는 MySQL 8 호환) |
 | 사진 업로드 | S3 presigned URL | Node가 multipart로 받아 sharp로 EXIF 제거 후 디스크 저장 |
 | 타일 생성 | gdal2tiles | rasterio + mercantile + Pillow 자체 타일러 (z6~11) |
 | 기상 격자 수요 기록 | weather_fetches 컬럼 | 별도 `weather_demand` 테이블 |

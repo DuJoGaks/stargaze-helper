@@ -19,7 +19,7 @@ PM2가 `stargaze-api`, `stargaze-worker`를 실행하고 재부팅 시 자동 �
 ## 설정 (`.env`)
 | 키 | 설명 |
 |---|---|
-| `DB_*` | 현재 로컬 MariaDB. RDS로 옮길 때 `DB_HOST`만 바꾸고 `cd server && npm run migrate` |
+| `DB_*` | 같은 EC2의 MariaDB 10.5 (RDS 대신 사용) |
 | `DATA_GO_KR_KEY` | 공공데이터포털 **일반 인증키(Decoding)** — 기상청 단기예보, 천문연 월령·출몰시각 |
 | `KMA_DAILY_LIMIT` | 기상청 개발계정 일일 한도 (마이페이지 값으로 수정) |
 | `VWORLD_KEY` | VWorld 키 — 배경지도(midnight)와 주소 검색. 없으면 OSM 배경 + 주소 검색 비활성 |
@@ -48,7 +48,7 @@ cd server && npm test             # 단위 테스트 (vitest)
 
 ## AWS 리소스
 - S3 `gachon-genai-04-stargaze`: 백업 전용 (퍼블릭 차단). `./deploy/backup.sh`로 타일·사진·DB 덤프 업로드
-- RDS: 아직 없음. SafeRole에 보안그룹·DB 서브넷 그룹 생성 권한이 없어 보류. 현재는 같은 EC2의 MariaDB 사용
+- RDS: 사용하지 않음. SafeRole에 보안그룹·DB 서브넷 그룹 권한이 없어 같은 EC2의 MariaDB를 계속 쓰기로 결정 (2026-12-12). 백업은 S3
 
 ## 알려진 한계
 - VWorld는 해외 IP를 차단해 이 서버(us-east-1)에서는 호출할 수 없다. 배경지도와 주소 검색은 사용자 브라우저가 직접 호출하고(JSONP), 배경지도를 못 받으면 OSM으로 자동 전환한다.
