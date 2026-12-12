@@ -29,6 +29,7 @@ fi
 if [ -n "$OLD" ]; then
   runuser -u ec2-user -- bash -c "
     cd '$ROOT' && sed -i 's/${OLD//./\\.}/$NEW/g' PLAN.md README.md &&
+    if git diff --quiet PLAN.md README.md; then echo '문서에 옛 IP 없음 (도메인 사용) → 커밋 생략'; exit 0; fi &&
     git -c user.name=stargaze -c user.email=dev@localhost commit -qm '서비스 주소 갱신: $OLD → $NEW (부팅 시 자동)' PLAN.md README.md &&
     GIT_TERMINAL_PROMPT=0 timeout 60 git push -q || echo '문서 커밋/푸시 실패 (수동 확인 필요)'"
 fi
