@@ -1,0 +1,13 @@
+numpy
+scipy
+h5py
+rasterio
+pyproj
+shapely
+geopandas
+pyogrio
+mercantile
+pillow
+pymysql
+python-dotenv
+requests
