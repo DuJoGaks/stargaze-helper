@@ -62,6 +62,16 @@
 | 핵심 기능 5종 명세 (F1~F5) | 수익화·마케팅·운영 조직 |
 | 데이터 파이프라인·아키텍처·DB·API 설계, 단일 EC2 MVP 구현 (12장) | CloudFront·RDS 기반 운영 배포 |
 
+### 1.6 예상 사용자 규모
+국내 천체관측 인구를 직접 집계한 공식 통계는 없어, 확인 가능한 지표로 범위를 추정한다.
+
+| 층 | 근거 | 규모 |
+|---|---|---|
+| 핵심 관측자 (장비 보유, 원정 관측) | 한국아마추어천문학회 천문지도사 1~3급 약 3,300명(2025.11), 천체사진 동호회 카페 회원 수천 명 | 약 1만 명 |
+| 입문·체험층 (별 보러 가는 일반인) | 과천과학관 천체투영관 연 약 15만 명, 대전시민천문대·김해천문대 각 연 10만 명 이상 | 연 수십만 명 |
+
+**MVP 목표**: 핵심 관측자의 10%와 입문층 일부를 더해 **월간 이용자(MAU) 약 3,000명, 맑은 주말 밤 동시 접속 약 100명**으로 가정한다. 이 규모라면 단일 EC2와 기상청 개발계정 일일 한도(10,000회)로 충분하다. 추천 1회에 기상 격자 약 10~20개를 조회하고 1시간 캐시를 쓰기 때문이다.
+
 ---
 
 ## 2. 사용자 시나리오
@@ -658,3 +668,6 @@ erDiagram
 - 별바라기 — [App Store](https://apps.apple.com/us/app/%EB%B3%84%EB%B0%94%EB%9D%BC%EA%B8%B0-%EB%B3%84-%EA%B4%80%EC%B8%A1-%EC%A7%80%EC%88%98/id6791649030)
 - LPM 계열 앱 리뷰 집계 — [justuseapp](https://justuseapp.com/en/app/1200379779/light-pollution-map-dark-sky/reviews), [chrome-stats](https://chrome-stats.com/d/com.pa.lightpollutionmap)
 - 국내 사용자 후기 — [디시인사이드 디지털사진 갤러리](https://m.dcinside.com/board/digitalpicture/1514533?recommend=1), [SLR클럽](https://www.slrclub.com/bbs/vx2.php?id=best_article&no=390423), [정선 관측 후기](https://oe-app.com/gathering/feed/46058)
+- 천문지도사 현황 — [한국아마추어천문학회](https://www.kaas.or.kr/guider_list)
+- 천체투영관 연 15만 명 — [브릿지경제 2025-03-06](https://www.viva100.com/article/20250306501426)
+- 대전시민천문대 연 10만 명 이상 — [대한민국 구석구석](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=17ea55be-3db6-4f10-bca5-83a4577004c0), 김해천문대 — [김해시보](https://www.gimhae.go.kr/00001.web?amode=view&cno=9975&sno=383)
