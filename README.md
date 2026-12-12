@@ -2,7 +2,7 @@
 
 광해가 적고 오늘 밤 맑은 관측 스팟을 추천하는 웹 서비스. 기획은 [`PLAN.md`](PLAN.md) 참고.
 
-- 접속: **https://stargaze-ktw0313.duckdns.org:8000** (자체 서명 인증서 → 브라우저 경고에서 "고급 → 계속"을 한 번 누르면 GPS 사용 가능)
+- 접속: **https://stargaze-ktw0313.duckdns.org:8000** (Let's Encrypt 정식 인증서)
 - 관리자: https://stargaze-ktw0313.duckdns.org:8000/admin (토큰은 `.env`의 `ADMIN_TOKEN`)
 
 ## 구조
