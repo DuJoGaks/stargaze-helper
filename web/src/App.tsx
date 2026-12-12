@@ -128,7 +128,7 @@ function MapApp() {
         } />
       </Routes>
       {searchOpen && (
-        <SearchDialog onClose={() => setSearchOpen(false)}
+        <SearchDialog vworldKey={config?.vworldKey ?? null} onClose={() => setSearchOpen(false)}
           onPick={(p) => { setOrigin(p); setSearchOpen(false); }}
           onUseMapCenter={() => {
             const c = map?.getCenter();

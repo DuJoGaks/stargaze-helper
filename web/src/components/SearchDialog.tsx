@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { api, ApiError, qs, type GeocodeItem } from '../lib/api';
+import { ApiError, type GeocodeItem } from '../lib/api';
+import { geocode } from '../lib/geocode';
 
 interface Props {
+  vworldKey: string | null;
   onPick: (p: { lat: number; lon: number; label: string }) => void;
   onUseMapCenter: () => void;
   onClose: () => void;
 }
 
-export function SearchDialog({ onPick, onUseMapCenter, onClose }: Props) {
+export function SearchDialog({ vworldKey, onPick, onUseMapCenter, onClose }: Props) {
   const [q, setQ] = useState('');
   const [items, setItems] = useState<GeocodeItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -18,7 +20,7 @@ export function SearchDialog({ onPick, onUseMapCenter, onClose }: Props) {
     if (q.trim().length < 2) return;
     setLoading(true); setError(null);
     try {
-      setItems((await api<{ items: GeocodeItem[] }>(`/geocode?${qs({ q })}`)).items);
+      setItems(await geocode(q.trim(), vworldKey));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : '검색 실패');
     } finally { setLoading(false); }

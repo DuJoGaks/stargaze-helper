@@ -34,7 +34,7 @@ cd pipeline
 ./download_blackmarble.sh 2025      # EARTHDATA_TOKEN 필요
 ./run.sh                            # 추출 → 스카이글로우·등급 → 검증 출력 → DB 적재 → 타일
 ```
-지금 DB와 타일은 **개발용 합성 데이터**(`src/dev_synthetic.py`, 행정동 면적 기반)다. 실제 데이터를 넣으면 같은 셀 ID로 덮어쓰고, 지도 범례의 "개발용 합성 데이터" 표시가 사라진다.
+현재 DB와 타일은 **VNP46A4 2025년 실제 데이터**다. `src/dev_synthetic.py`는 토큰 없이 개발할 때 쓰는 합성 데이터 생성기다.
 출입 제한 지역(민간인 통제구역 등)은 `restricted_areas` 테이블에 행정동 단위로 추가한다.
 
 ## 개발
@@ -46,6 +46,11 @@ cd server && npm test             # 단위 테스트 (vitest)
 ```
 배치 작업 수동 실행: `cd server && node dist/src/worker.js weather-warm|moon-daily|cleanup`
 
+## AWS 리소스
+- S3 `gachon-genai-04-stargaze`: 백업 전용 (퍼블릭 차단). `./deploy/backup.sh`로 타일·사진·DB 덤프 업로드
+- RDS: 아직 없음. SafeRole에 보안그룹·DB 서브넷 그룹 생성 권한이 없어 보류. 현재는 같은 EC2의 MariaDB 사용
+
 ## 알려진 한계
+- VWorld는 해외 IP를 차단해 이 서버(us-east-1)에서는 호출할 수 없다. 배경지도와 주소 검색은 사용자 브라우저가 직접 호출하고(JSONP), 배경지도를 못 받으면 OSM으로 자동 전환한다.
 - 공인 IP가 바뀌면 `deploy/gen-cert.sh <새 IP>` 후 `sudo systemctl reload nginx`, VWorld 서비스 URL도 다시 등록.
 - 천문연 출몰시각 API의 오퍼레이션 이름(`getLCRiseSetInfo`)과 VWorld WMTS 레이어 ID(`midnight`)는 키 발급 후 실제 호출로 확인이 필요하다. 실패해도 자체 계산·OSM 배경으로 대체된다.

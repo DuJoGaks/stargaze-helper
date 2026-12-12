@@ -73,6 +73,7 @@ def main() -> None:
             if ds is None:
                 sys.exit(f"{p.name}에 {LAYER} 레이어가 없습니다")
             arr = read_scaled(ds)
+            dtype = ds.dtype
             q = find_dataset(f, LAYER + "_Quality")
             if q is not None:
                 arr[q[()] == 255] = np.nan  # 채움값
@@ -84,7 +85,7 @@ def main() -> None:
         rad[r0:r0 + TILE_PX, c0:c0 + TILE_PX] = arr
         m = re.search(r"\.A(\d{4})", p.name)
         year = int(m.group(1)) if m else year
-        print(f"읽음: {p.name} dtype={ds.dtype} 범위={np.nanmin(arr):.2f}~{np.nanmax(arr):.2f}")
+        print(f"읽음: {p.name} dtype={dtype} 범위={np.nanmin(arr):.2f}~{np.nanmax(arr):.2f}")
 
     rad = np.nan_to_num(rad, nan=0.0)
     rad[~land] = 0.0  # 집어등 등 해상 광원 제외
