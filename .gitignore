@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+data/
+pipeline/.venv/
+__pycache__/
+*.log
+deploy/certs/
