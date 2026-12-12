@@ -599,6 +599,8 @@ erDiagram
 - **접속 주소**: https://stargaze-ktw0313.duckdns.org:8000 — DuckDNS 고정 도메인 + Let's Encrypt 정식 인증서. 부팅 시 도메인이 현재 IP로 자동 갱신된다.
 - **소스 코드**: https://github.com/DuJoGaks/stargaze-helper — 실행·배포 방법은 저장소 `README.md` 참고. API 키 등 비밀값은 저장소에 포함하지 않는다.
 
+- **데이터**: NASA Black Marble VNP46A4 2025년 연간 합성(h30v05·h31v05)으로 남한 육지 1km 셀 106,727개 산출. 기상청 단기예보·천문연 월령·출몰시각·VWorld 모두 실제 키로 연동.
+
 운영 구성(6장)과 다른 점은 아래와 같다.
 
 | 항목 | 기획(6장) | MVP |
@@ -607,6 +609,8 @@ erDiagram
 | 정적 파일 | S3(OAC) | Nginx가 React 빌드·타일·사진을 디스크에서 직접 제공 |
 | DB | RDS MySQL 8 | 같은 EC2의 MariaDB 10.5 (계정 권한상 RDS 네트워크 구성 불가 → MariaDB 유지, S3 백업. 스키마는 MySQL 8 호환) |
 | 사진 업로드 | S3 presigned URL | Node가 multipart로 받아 sharp로 EXIF 제거 후 디스크 저장 |
+| VWorld 호출 | 서버 프록시 (지오코딩) | VWorld가 해외 IP(us-east-1)를 차단 → 배경지도·주소 검색을 **사용자 브라우저가 직접 호출**(JSONP), 실패 시 OSM 배경으로 자동 전환 |
+| S3 | 정적 파일·사진 서빙 | 백업 전용 버킷 `gachon-genai-04-stargaze` (타일·사진·DB 덤프, 퍼블릭 차단) |
 | 타일 생성 | gdal2tiles | rasterio + mercantile + Pillow 자체 타일러 (z6~11) |
 | 기상 격자 수요 기록 | weather_fetches 컬럼 | 별도 `weather_demand` 테이블 |
 | 추천 후보 | 반경 내 전체 | **민간인 통제구역 등 `restricted_areas` 등록 행정동 제외** (DMZ 인근이 어두워 상위에 오르는 문제 대응) |
